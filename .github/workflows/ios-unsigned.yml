@@ -1,0 +1,157 @@
+name: iOS IPA (unsigned)
+
+# Gera um IPA arm64 SEM assinatura a partir do projeto Xcode criado pelo Unity no Windows.
+# Nao precisa de licenca Unity neste runner: o Unity ja gerou o Xcode project + IL2CPP.
+# O runner macOS so roda o xcodebuild (que inclui o passo IL2CPP --compile-cpp).
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ios-build/**'
+      - 'ci/**'
+      - '.github/workflows/ios-unsigned.yml'
+
+concurrency:
+  group: ios-ipa-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 150
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Ambiente (macOS / Xcode)
+        run: |
+          set -euo pipefail
+          sw_vers
+          uname -m
+          df -h /
+          XCODE_APP=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos || true
+
+      - name: Restaurar UnityRuntime (guardado comprimido no repo)
+        run: |
+          set -euo pipefail
+          python3 - <<'EOF'
+          import os, zlib
+          dst = 'ios-build/Frameworks/UnityRuntime.framework/UnityRuntime'
+          if not os.path.exists(dst):
+              data = zlib.decompress(open('ci/UnityRuntime.deflate', 'rb').read())
+              os.makedirs(os.path.dirname(dst), exist_ok=True)
+              with open(dst, 'wb') as f:
+                  f.write(data)
+              os.chmod(dst, 0o755)
+              print('UnityRuntime restaurado:', len(data), 'bytes')
+          else:
+              print('UnityRuntime ja presente')
+          EOF
+          ls -la ios-build/Frameworks/UnityRuntime.framework/
+
+      - name: Garantir ProMotion (120 Hz) e nome no Info.plist
+        run: |
+          set -euo pipefail
+          PB=/usr/libexec/PlistBuddy
+          PLIST=ios-build/Info.plist
+          $PB -c 'Set :CADisableMinimumFrameDurationOnPhone true' "$PLIST" 2>/dev/null || $PB -c 'Add :CADisableMinimumFrameDurationOnPhone bool true' "$PLIST"
+          $PB -c 'Set :CADisableMinimumFrameDuration true' "$PLIST" 2>/dev/null || $PB -c 'Add :CADisableMinimumFrameDuration bool true' "$PLIST"
+          $PB -c 'Print :CADisableMinimumFrameDurationOnPhone' "$PLIST"
+          $PB -c 'Print :CADisableMinimumFrameDuration' "$PLIST"
+          $PB -c 'Print :CFBundleDisplayName' "$PLIST" || true
+          echo '--- alvos/esquemas ---'
+          xcodebuild -list -project ios-build/Unity-iPhone.xcodeproj
+
+      - name: Permissoes de execucao (scripts e ferramentas IL2CPP)
+        run: |
+          set -euo pipefail
+          find ios-build -name '*.sh' -exec chmod +x {} +
+          chmod +x ios-build/Il2CppOutputProject/IL2CPP/build/deploy_arm64/il2cpp* 2>/dev/null || true
+          chmod +x ios-build/Il2CppOutputProject/IL2CPP/build/deploy_x86_64/il2cpp* 2>/dev/null || true
+          find ios-build/Il2CppOutputProject/IL2CPP/build -type f -name 'bee_backend' -exec chmod +x {} + 2>/dev/null || true
+
+      - name: Compilar e arquivar sem assinatura
+        run: |
+          set -euo pipefail
+          ARCHIVE="$RUNNER_TEMP/NinjaSlash.xcarchive"
+          LOG="$RUNNER_TEMP/xcodebuild.log"
+          set +e
+          xcodebuild \
+            -project ios-build/Unity-iPhone.xcodeproj \
+            -scheme Unity-iPhone \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$ARCHIVE" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            EXPANDED_CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
+            archive > "$LOG" 2>&1
+          RC=$?
+          set -e
+          tail -n 60 "$LOG" || true
+          if [ $RC -ne 0 ]; then
+            echo "::error::xcodebuild falhou (exit $RC)"
+            grep -n -m 40 -E 'error:|fatal error|BUILD FAILED' "$LOG" || true
+            exit $RC
+          fi
+
+      - name: Empacotar o IPA (Payload/*.app)
+        run: |
+          set -euo pipefail
+          PB=/usr/libexec/PlistBuddy
+          APPS_DIR="$RUNNER_TEMP/NinjaSlash.xcarchive/Products/Applications"
+          APP_PATH=$(find "$APPS_DIR" -maxdepth 1 -name '*.app' -print -quit)
+          test -n "$APP_PATH"
+          echo "APP=$APP_PATH"
+          ls -la "$APP_PATH"
+          # Reforca as chaves de ProMotion no app final, antes de zipar.
+          $PB -c 'Set :CADisableMinimumFrameDurationOnPhone true' "$APP_PATH/Info.plist" 2>/dev/null || $PB -c 'Add :CADisableMinimumFrameDurationOnPhone bool true' "$APP_PATH/Info.plist"
+          $PB -c 'Set :CADisableMinimumFrameDuration true' "$APP_PATH/Info.plist" 2>/dev/null || $PB -c 'Add :CADisableMinimumFrameDuration bool true' "$APP_PATH/Info.plist"
+          $PB -c 'Set :CFBundleDisplayName "Ninja Slash"' "$APP_PATH/Info.plist" 2>/dev/null || $PB -c 'Add :CFBundleDisplayName string "Ninja Slash"' "$APP_PATH/Info.plist"
+          echo '--- Info.plist final ---'
+          $PB -c 'Print :CFBundleIdentifier' "$APP_PATH/Info.plist"
+          $PB -c 'Print :CFBundleShortVersionString' "$APP_PATH/Info.plist"
+          $PB -c 'Print :CFBundleVersion' "$APP_PATH/Info.plist"
+          $PB -c 'Print :CFBundleDisplayName' "$APP_PATH/Info.plist"
+          $PB -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist"
+          $PB -c 'Print :CADisableMinimumFrameDurationOnPhone' "$APP_PATH/Info.plist"
+          $PB -c 'Print :CADisableMinimumFrameDuration' "$APP_PATH/Info.plist"
+          $PB -c 'Print :MinimumOSVersion' "$APP_PATH/Info.plist" || true
+          $PB -c 'Print :UISupportedInterfaceOrientations' "$APP_PATH/Info.plist" || true
+          EXEC=$($PB -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist" | tr -d '\r')
+          echo "EXEC=$EXEC"
+          file "$APP_PATH/$EXEC" || true
+          lipo -info "$APP_PATH/$EXEC" || true
+          rm -rf Payload NinjaSlash-iOS-unsigned.ipa
+          mkdir Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry NinjaSlash-iOS-unsigned.ipa Payload
+          shasum -a 256 NinjaSlash-iOS-unsigned.ipa | tee SHA256SUMS.txt
+          ls -la NinjaSlash-iOS-unsigned.ipa
+          echo "APP_NAME=$(basename "$APP_PATH")" >> "$GITHUB_ENV"
+
+      - name: Publicar o artefato (IPA nao assinado)
+        uses: actions/upload-artifact@v4
+        with:
+          name: NinjaSlash-iOS-unsigned-ipa
+          path: |
+            NinjaSlash-iOS-unsigned.ipa
+            SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Guardar log do xcodebuild (sempre)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: ${{ runner.temp }}/xcodebuild.log
+          if-no-files-found: ignore
+          retention-days: 7
