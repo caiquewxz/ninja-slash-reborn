@@ -106,6 +106,7 @@
 		73B2834702FFA7034FD63EA0 /* JWSTransactionDecodedPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83A6C2D7B9891060E6F16A3C /* JWSTransactionDecodedPayload.swift */; };
 		75D613554FE45929CB85740D /* Keyboard.h in Headers */ = {isa = PBXBuildFile; fileRef = 34C543234E59154390162261 /* Keyboard.h */; };
 		763ED5D885EABF761B2FE262 /* LaunchScreen-iPad.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A6444ABDD2799CC877EBAF7E /* LaunchScreen-iPad.storyboard */; };
+		769247E489ADB5615BDFE24E /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C801E7F3CBAB00070AC52BC6 /* StoreKit.framework */; };
 		77C0894FC16BA5631139FC8F /* StoreReview.m in Sources */ = {isa = PBXBuildFile; fileRef = 344F2C6BDED1BC5D75C5916F /* StoreReview.m */; };
 		78B59F8C2DA390FBAEA51160 /* UnityFramework.h in Headers */ = {isa = PBXBuildFile; fileRef = D53B5BD2EFDCE044275DF0AF /* UnityFramework.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		7AB10738B0137BDB0F2254C0 /* ProductUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1147BF1914DBB7EA2DE2EAE2 /* ProductUseCase.swift */; };
@@ -138,7 +139,6 @@
 		9E277B346B541C2D072C5489 /* IUnityGraphicsMetal.h in Headers */ = {isa = PBXBuildFile; fileRef = 894C1B251937BE1BC2B4D36C /* IUnityGraphicsMetal.h */; };
 		9F663AA99BF011B867E22F34 /* UnityViewControllerListener.h in Headers */ = {isa = PBXBuildFile; fileRef = DEE771C3E5C50BFE1CC0E1B7 /* UnityViewControllerListener.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		A0289E65B28D0F1FCE1AAE9C /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 60C87A34237BDAAD4758D5B4 /* AVFoundation.framework */; };
-		A06946BCA1EEEC08B5DD6DF9 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C801E7F3CBAB00070AC52BC6 /* StoreKit.framework */; };
 		A207889197A446B92EBEE772 /* UnityPurchasing.m in Sources */ = {isa = PBXBuildFile; fileRef = 3B5211DE4BADE84A27EFC97A /* UnityPurchasing.m */; };
 		A2DA744A04AAF5E04726BB28 /* UnityAppController+UnityInterface.h in Headers */ = {isa = PBXBuildFile; fileRef = 107ED7BB920065C4558EECC2 /* UnityAppController+UnityInterface.h */; };
 		A3DA3A11C7EA8DF9504ADC10 /* PurchaseFailureReason.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04F73B02DF1CE7B38A7DFA35 /* PurchaseFailureReason.swift */; };
@@ -926,7 +926,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A06946BCA1EEEC08B5DD6DF9 /* StoreKit.framework in Frameworks */,
+				769247E489ADB5615BDFE24E /* StoreKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
