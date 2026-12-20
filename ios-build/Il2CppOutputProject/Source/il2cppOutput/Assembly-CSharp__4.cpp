@@ -1771,6 +1771,7 @@ struct UIPopupList_t170B46C66EF65B075072A8719A7608B19CDC7B35_StaticFields
 struct UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields
 {
 	List_1_t4837E4DF05A4E87DCD413E82B0DC04B3C2E63374* ___mRoots;
+	float ___tweenHeightScale;
 };
 struct UISlider_t13ABA6CE991D49F6AD5B813359552A871764DA81_StaticFields
 {
@@ -17339,20 +17340,33 @@ IL_0082:
 }
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UIRoot_ApplyAspectScaling_mED7B2CB0FB6F0B0AA6668D3457BA3EC27263C211 (UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5* __this, const RuntimeMethod* method) 
 {
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticInit);
 	int32_t V_0 = 0;
 	int32_t V_1 = 0;
+	float G_B7_0 = 0.0f;
+	float G_B6_0 = 0.0f;
+	int32_t G_B8_0 = 0;
+	float G_B8_1 = 0.0f;
 	{
 		bool L_0 = __this->___automatic;
 		if (!L_0)
 		{
-			goto IL_0009;
+			goto IL_0013;
 		}
 	}
 	{
+		CHECKED_LOCAL_INIT(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticInit,(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		((UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields*)il2cpp_codegen_static_fields_for(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_il2cpp_TypeInfo_var))->___tweenHeightScale = (1.0f);
 		return;
 	}
 
-IL_0009:
+IL_0013:
 	{
 		int32_t L_1;
 		L_1 = Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
@@ -17368,7 +17382,7 @@ IL_0009:
 		int32_t L_6 = V_0;
 		if ((((int32_t)((int32_t)il2cpp_codegen_multiply(L_5, 2))) <= ((int32_t)((int32_t)il2cpp_codegen_multiply(L_6, 3)))))
 		{
-			goto IL_0048;
+			goto IL_0053;
 		}
 	}
 	{
@@ -17381,13 +17395,45 @@ IL_0009:
 		int32_t L_13;
 		L_13 = Mathf_RoundToInt_m60F8B66CF27F1FA75AA219342BD184B75771EB4B_inline(((float)(((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(L_8, (0.666666687f))), L_10))/L_12)), NULL);
 		__this->___manualHeight = L_13;
-		return;
+		goto IL_005f;
 	}
 
-IL_0048:
+IL_0053:
 	{
 		int32_t L_14 = __this->___designHeight;
 		__this->___manualHeight = L_14;
+	}
+
+IL_005f:
+	{
+		int32_t L_15 = __this->___manualHeight;
+		float L_16 = (il2cpp_codegen_conv<float,int32_t,int32_t,false,false>(L_15,NULL));
+		int32_t L_17 = __this->___designHeight;
+		if ((((int32_t)L_17) > ((int32_t)0)))
+		{
+			G_B7_0 = L_16;
+			goto IL_0076;
+		}
+		G_B6_0 = L_16;
+	}
+	{
+		G_B8_0 = ((int32_t)480);
+		G_B8_1 = G_B6_0;
+		goto IL_007c;
+	}
+
+IL_0076:
+	{
+		int32_t L_18 = __this->___designHeight;
+		G_B8_0 = L_18;
+		G_B8_1 = G_B7_0;
+	}
+
+IL_007c:
+	{
+		float L_19 = (il2cpp_codegen_conv<float,int32_t,int32_t,false,false>(G_B8_0,NULL));
+		CHECKED_LOCAL_INIT(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticInit,(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		((UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields*)il2cpp_codegen_static_fields_for(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_il2cpp_TypeInfo_var))->___tweenHeightScale = ((float)(G_B8_1/L_19));
 		return;
 	}
 }
@@ -17574,6 +17620,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UIRoot__cctor_m62A6F4383A87CA8A9454353C5
 		List_1__ctor_m1E7AAD3796745DC5F534A92ECCB0152D9E8F0F55(L_0, List_1__ctor_m1E7AAD3796745DC5F534A92ECCB0152D9E8F0F55_RuntimeMethod_var);
 		((UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields*)il2cpp_codegen_static_fields_for(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_il2cpp_TypeInfo_var))->___mRoots = L_0;
 		Il2CppCodeGenWriteBarrier((void**)(&((UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields*)il2cpp_codegen_static_fields_for(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_il2cpp_TypeInfo_var))->___mRoots), (void*)L_0);
+		((UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields*)il2cpp_codegen_static_fields_for(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_il2cpp_TypeInfo_var))->___tweenHeightScale = (1.0f);
 		return;
 	}
 }

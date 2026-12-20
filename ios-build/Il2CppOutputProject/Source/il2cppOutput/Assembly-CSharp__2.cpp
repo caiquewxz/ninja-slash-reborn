@@ -579,6 +579,7 @@ IL2CPP_EXTERN_C RuntimeClass* U3CWaitAndRepositionU3Ed__6_t5815B43FA4ECC3651BBD1
 IL2CPP_EXTERN_C RuntimeClass* U3CWaitAndStartU3Ed__11_t788A96A1A744EE2DF5E266466F6AE844EC35C8D0_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* UICamera_tE17D09D3357C1B348C81F5774BB6A03E05240817_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* UIFontU5BU5D_t9AFB7918EB522341EEF189823C09046887BD29DA_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* UpdateTimeData_tF0FA9A33B344094A7215445401B9E16B50084B39_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2_il2cpp_TypeInfo_var;
@@ -3324,6 +3325,7 @@ struct UIPanel_t1609D882DC14DB435C74DF129A5756D37D987AB1_StaticFields
 struct UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields
 {
 	List_1_t4837E4DF05A4E87DCD413E82B0DC04B3C2E63374* ___mRoots;
+	float ___tweenHeightScale;
 };
 struct UISlider_t13ABA6CE991D49F6AD5B813359552A871764DA81_StaticFields
 {
@@ -20599,21 +20601,71 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TweenPosition_set_position_mDD27408E899A
 }
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TweenPosition_OnUpdate_mA2A31938429CF3F8CFA300BE9C7F22AB8750E560 (TweenPosition_t05B3AC9102D7FBB68B6F5179B99DF1089221E929* __this, float ___0_factor, bool ___1_isFinished, const RuntimeMethod* method) 
 {
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
 	{
-		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_0;
-		L_0 = TweenPosition_get_cachedTransform_m39F3442901537B9ED24B344E3E309B9A3624AC4A(__this, NULL);
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_1 = __this->___from;
-		float L_2 = ___0_factor;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_3;
-		L_3 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_1, ((float)il2cpp_codegen_subtract((1.0f), L_2)), NULL);
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_4 = __this->___to;
-		float L_5 = ___0_factor;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_6;
-		L_6 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_4, L_5, NULL);
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_7;
-		L_7 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_3, L_6, NULL);
-		NullCheck(L_0);
-		Transform_set_localPosition_mDE1C997F7D79C0885210B7732B4BA50EE7D73134(L_0, L_7, NULL);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticInit);
+	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_1;
+	memset((&V_1), 0, sizeof(V_1));
+	{
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_0 = __this->___from;
+		V_0 = L_0;
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_1 = __this->___to;
+		V_1 = L_1;
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2* L_2 = (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2*)(&__this->___to);
+		float L_3 = L_2->___y;
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2* L_4 = (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2*)(&__this->___from);
+		float L_5 = L_4->___y;
+		float L_6;
+		L_6 = fabsf(((float)il2cpp_codegen_subtract(L_3, L_5)));
+		if ((!(((float)L_6) >= ((float)(200.0f)))))
+		{
+			goto IL_005d;
+		}
+	}
+	{
+		CHECKED_LOCAL_INIT(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticInit,(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		float L_7 = ((UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields*)il2cpp_codegen_static_fields_for(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_il2cpp_TypeInfo_var))->___tweenHeightScale;
+		if ((!(((float)L_7) > ((float)(1.0f)))))
+		{
+			goto IL_005d;
+		}
+	}
+	{
+		float* L_8 = (float*)(&(&V_0)->___y);
+		float* L_9 = L_8;
+		float L_10 = *(L_9);
+		CHECKED_LOCAL_INIT(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticInit,(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		float L_11 = ((UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields*)il2cpp_codegen_static_fields_for(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_il2cpp_TypeInfo_var))->___tweenHeightScale;
+		*(L_9) = ((float)il2cpp_codegen_multiply(L_10, L_11));
+		float* L_12 = (float*)(&(&V_1)->___y);
+		float* L_13 = L_12;
+		float L_14 = *(L_13);
+		float L_15 = ((UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields*)il2cpp_codegen_static_fields_for(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_il2cpp_TypeInfo_var))->___tweenHeightScale;
+		*(L_13) = ((float)il2cpp_codegen_multiply(L_14, L_15));
+	}
+
+IL_005d:
+	{
+		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_16;
+		L_16 = TweenPosition_get_cachedTransform_m39F3442901537B9ED24B344E3E309B9A3624AC4A(__this, NULL);
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_17 = V_0;
+		float L_18 = ___0_factor;
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_19;
+		L_19 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_17, ((float)il2cpp_codegen_subtract((1.0f), L_18)), NULL);
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_20 = V_1;
+		float L_21 = ___0_factor;
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_22;
+		L_22 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_20, L_21, NULL);
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_23;
+		L_23 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_19, L_22, NULL);
+		NullCheck(L_16);
+		Transform_set_localPosition_mDE1C997F7D79C0885210B7732B4BA50EE7D73134(L_16, L_23, NULL);
 		return;
 	}
 }

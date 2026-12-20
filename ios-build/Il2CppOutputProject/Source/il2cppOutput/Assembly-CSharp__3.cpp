@@ -1716,6 +1716,7 @@ struct UIPanel_t1609D882DC14DB435C74DF129A5756D37D987AB1_StaticFields
 struct UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields
 {
 	List_1_t4837E4DF05A4E87DCD413E82B0DC04B3C2E63374* ___mRoots;
+	float ___tweenHeightScale;
 };
 #ifdef __clang__
 #pragma clang diagnostic pop

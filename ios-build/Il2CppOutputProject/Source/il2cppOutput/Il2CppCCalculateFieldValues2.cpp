@@ -19044,6 +19044,7 @@ struct UIPopupList_t170B46C66EF65B075072A8719A7608B19CDC7B35_StaticFields
 struct UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields
 {
 	List_1_t4837E4DF05A4E87DCD413E82B0DC04B3C2E63374* ___mRoots;
+	float ___tweenHeightScale;
 };
 struct UITooltip_t2951C5BE66077008BC57316424B9F3FE36398FBC_StaticFields
 {
@@ -19861,9 +19862,9 @@ IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable6359[27] =
 IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable6360[4] = 
 {
 	static_cast<int32_t>(sizeof(RuntimeObject)),0,0,0,};
-IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable6362[7] = 
+IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable6362[8] = 
 {
-	static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields, ___mRoots)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___mTrans)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___automatic)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___manualHeight)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___designHeight)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___minimumHeight)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___maximumHeight)),};
+	static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields, ___mRoots)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___mTrans)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___automatic)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___manualHeight)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___designHeight)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields, ___tweenHeightScale)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___minimumHeight)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___maximumHeight)),};
 IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable6363[3] = 
 {
 	static_cast<int32_t>(offsetof(UISavedOption_tD53087CC133AF92285ECC0F58797A4332577463D, ___keyName)),static_cast<int32_t>(offsetof(UISavedOption_tD53087CC133AF92285ECC0F58797A4332577463D, ___mList)),static_cast<int32_t>(offsetof(UISavedOption_tD53087CC133AF92285ECC0F58797A4332577463D, ___mCheck)),};
