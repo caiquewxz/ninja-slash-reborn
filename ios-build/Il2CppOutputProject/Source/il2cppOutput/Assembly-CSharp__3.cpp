@@ -1327,6 +1327,7 @@ struct UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5  : public MonoBehaviour_
 	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___mTrans;
 	bool ___automatic;
 	int32_t ___manualHeight;
+	int32_t ___designHeight;
 	int32_t ___minimumHeight;
 	int32_t ___maximumHeight;
 };

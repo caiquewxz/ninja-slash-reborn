@@ -1396,6 +1396,7 @@ struct UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5  : public MonoBehaviour_
 	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___mTrans;
 	bool ___automatic;
 	int32_t ___manualHeight;
+	int32_t ___designHeight;
 	int32_t ___minimumHeight;
 	int32_t ___maximumHeight;
 };
@@ -2921,6 +2922,7 @@ inline Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* GameObject_GetComponent
 {
 	return ((  Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* (*) (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*, const RuntimeMethod*))GameObject_GetComponent_TisIl2CppSharedGenericObject_m2326F15B03AC79F0FF91C22873C9679752F372D0_gshared)(__this, method);
 }
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UIRoot_ApplyAspectScaling_mED7B2CB0FB6F0B0AA6668D3457BA3EC27263C211 (UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t UIRoot_get_activeHeight_m471F0E42409876E2535074F7297EE281DF071B31 (UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5* __this, const RuntimeMethod* method) ;
 inline int32_t List_1_get_Count_m156AC127FCE77E4D064300F187EAA27CFDAB33AA_inline (List_1_t4837E4DF05A4E87DCD413E82B0DC04B3C2E63374* __this, const RuntimeMethod* method)
 {
@@ -17151,6 +17153,19 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UIRoot_Awake_m52041DA37F780D48E15D970DF7
 		List_1_t4837E4DF05A4E87DCD413E82B0DC04B3C2E63374* L_1 = ((UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields*)il2cpp_codegen_static_fields_for(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_il2cpp_TypeInfo_var))->___mRoots;
 		NullCheck(L_1);
 		List_1_Add_mE6432BD9D09415D02430B047C86DC14EECDD36D4_inline(L_1, __this, List_1_Add_mE6432BD9D09415D02430B047C86DC14EECDD36D4_RuntimeMethod_var);
+		int32_t L_2 = __this->___designHeight;
+		if ((((int32_t)L_2) > ((int32_t)0)))
+		{
+			goto IL_002c;
+		}
+	}
+	{
+		int32_t L_3 = __this->___manualHeight;
+		__this->___designHeight = L_3;
+	}
+
+IL_002c:
+	{
 		return;
 	}
 }
@@ -17251,13 +17266,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UIRoot_Update_m5F9EBE8681865E4B6C1102CDE
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_1;
 	memset((&V_1), 0, sizeof(V_1));
 	{
+		UIRoot_ApplyAspectScaling_mED7B2CB0FB6F0B0AA6668D3457BA3EC27263C211(__this, NULL);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_0 = __this->___mTrans;
 		CHECKED_LOCAL_INIT(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_StaticInit,(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
 		bool L_1;
 		L_1 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(((Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)CastclassClass((RuntimeObject*)L_0, Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var)), (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		if (!L_1)
 		{
-			goto IL_007c;
+			goto IL_0082;
 		}
 	}
 	{
@@ -17277,7 +17293,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UIRoot_Update_m5F9EBE8681865E4B6C1102CDE
 		L_9 = fabsf(((float)il2cpp_codegen_subtract(L_7, L_8)));
 		if ((!(((float)L_9) <= ((float)(1.40129846E-45f)))))
 		{
-			goto IL_0069;
+			goto IL_006f;
 		}
 	}
 	{
@@ -17288,7 +17304,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UIRoot_Update_m5F9EBE8681865E4B6C1102CDE
 		L_13 = fabsf(((float)il2cpp_codegen_subtract(L_11, L_12)));
 		if ((!(((float)L_13) <= ((float)(1.40129846E-45f)))))
 		{
-			goto IL_0069;
+			goto IL_006f;
 		}
 	}
 	{
@@ -17299,11 +17315,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UIRoot_Update_m5F9EBE8681865E4B6C1102CDE
 		L_17 = fabsf(((float)il2cpp_codegen_subtract(L_15, L_16)));
 		if ((((float)L_17) <= ((float)(1.40129846E-45f))))
 		{
-			goto IL_007c;
+			goto IL_0082;
 		}
 	}
 
-IL_0069:
+IL_006f:
 	{
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_18 = __this->___mTrans;
 		float L_19 = V_0;
@@ -17316,8 +17332,62 @@ IL_0069:
 		Transform_set_localScale_mBA79E811BAF6C47B80FF76414C12B47B3CD03633(L_18, L_22, NULL);
 	}
 
-IL_007c:
+IL_0082:
 	{
+		return;
+	}
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UIRoot_ApplyAspectScaling_mED7B2CB0FB6F0B0AA6668D3457BA3EC27263C211 (UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5* __this, const RuntimeMethod* method) 
+{
+	int32_t V_0 = 0;
+	int32_t V_1 = 0;
+	{
+		bool L_0 = __this->___automatic;
+		if (!L_0)
+		{
+			goto IL_0009;
+		}
+	}
+	{
+		return;
+	}
+
+IL_0009:
+	{
+		int32_t L_1;
+		L_1 = Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
+		int32_t L_2;
+		L_2 = Mathf_Max_m7FA442918DE37E3A00106D1F2E789D65829792B8_inline(1, L_1, NULL);
+		V_0 = L_2;
+		int32_t L_3;
+		L_3 = Screen_get_height_m01A3102DE71EE1FBEA51D09D6B0261CF864FE8F9(NULL);
+		int32_t L_4;
+		L_4 = Mathf_Max_m7FA442918DE37E3A00106D1F2E789D65829792B8_inline(1, L_3, NULL);
+		V_1 = L_4;
+		int32_t L_5 = V_1;
+		int32_t L_6 = V_0;
+		if ((((int32_t)((int32_t)il2cpp_codegen_multiply(L_5, 2))) <= ((int32_t)((int32_t)il2cpp_codegen_multiply(L_6, 3)))))
+		{
+			goto IL_0048;
+		}
+	}
+	{
+		int32_t L_7 = __this->___designHeight;
+		float L_8 = (il2cpp_codegen_conv<float,int32_t,int32_t,false,false>(L_7,NULL));
+		int32_t L_9 = V_1;
+		float L_10 = (il2cpp_codegen_conv<float,int32_t,int32_t,false,false>(L_9,NULL));
+		int32_t L_11 = V_0;
+		float L_12 = (il2cpp_codegen_conv<float,int32_t,int32_t,false,false>(L_11,NULL));
+		int32_t L_13;
+		L_13 = Mathf_RoundToInt_m60F8B66CF27F1FA75AA219342BD184B75771EB4B_inline(((float)(((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(L_8, (0.666666687f))), L_10))/L_12)), NULL);
+		__this->___manualHeight = L_13;
+		return;
+	}
+
+IL_0048:
+	{
+		int32_t L_14 = __this->___designHeight;
+		__this->___manualHeight = L_14;
 		return;
 	}
 }
@@ -17482,6 +17552,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UIRoot__ctor_mAE9E656B6F6573F31A63932B01
 	{
 		__this->___automatic = (bool)1;
 		__this->___manualHeight = ((int32_t)800);
+		__this->___designHeight = ((int32_t)480);
 		__this->___minimumHeight = ((int32_t)320);
 		__this->___maximumHeight = ((int32_t)1080);
 		MonoBehaviour__ctor_m592DB0105CA0BC97AA1C5F4AD27B12D68A3B7C1E((MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71*)__this, NULL);

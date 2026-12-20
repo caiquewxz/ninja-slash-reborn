@@ -15659,6 +15659,7 @@ struct UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5  : public MonoBehaviour_
 	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___mTrans;
 	bool ___automatic;
 	int32_t ___manualHeight;
+	int32_t ___designHeight;
 	int32_t ___minimumHeight;
 	int32_t ___maximumHeight;
 };
@@ -19860,9 +19861,9 @@ IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable6359[27] =
 IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable6360[4] = 
 {
 	static_cast<int32_t>(sizeof(RuntimeObject)),0,0,0,};
-IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable6362[6] = 
+IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable6362[7] = 
 {
-	static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields, ___mRoots)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___mTrans)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___automatic)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___manualHeight)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___minimumHeight)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___maximumHeight)),};
+	static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5_StaticFields, ___mRoots)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___mTrans)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___automatic)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___manualHeight)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___designHeight)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___minimumHeight)),static_cast<int32_t>(offsetof(UIRoot_t93F51981B7178669AB44D89ECD0ADB35B5C27BB5, ___maximumHeight)),};
 IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable6363[3] = 
 {
 	static_cast<int32_t>(offsetof(UISavedOption_tD53087CC133AF92285ECC0F58797A4332577463D, ___keyName)),static_cast<int32_t>(offsetof(UISavedOption_tD53087CC133AF92285ECC0F58797A4332577463D, ___mList)),static_cast<int32_t>(offsetof(UISavedOption_tD53087CC133AF92285ECC0F58797A4332577463D, ___mCheck)),};
