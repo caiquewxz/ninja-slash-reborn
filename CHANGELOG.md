@@ -1,0 +1,21 @@
+# Changelog — Ninja Slash Reborn
+
+## v1.9.1-reborn — 20/12/2026
+
+### Interface
+- **Escala da UI adaptativa para celulares altos**: em telas mais estreitas que a proporção de projeto (2:3 — iPhones 19,5:9 em retrato), a interface passa a escalar pela **largura de projeto (320 unidades)** em vez da altura. Antes ela ficava ~1,44× ampliada e cortada nas laterais. Em PC/paisagem nada muda.
+- **Safe area / Dynamic Island**: os elementos ancorados no topo que estavam cruzando a ilha (HUD e barra do menu principal) descem automaticamente pela borda superior da safe area do aparelho. No PC a safe area é a tela inteira, então não há deslocamento.
+- **Ícone original do jogo**: o ninja de cachecol vermelho (extraído do IPA original) substitui o ícone padrão da Unity — no iOS (`AppIcon.appiconset`) e no executável do Windows.
+- **Removido o banner "ROLLINGEDIT / WEBGL PORT"** que aparecia na tela de game over/ranking (herança do port WebGL de referência). O link morto da antiga App Store também não aparece mais.
+
+### Plataformas
+- **iOS arm64**: novo IPA sem assinatura gerado pelo workflow (Xcode 26.5, arm64, IL2CPP). `CFBundleDisplayName = Ninja Slash`, `com.doopop.ninjaslash`, 1.9 (1), iOS 16+, retrato, ProMotion 120 Hz.
+- **Windows x64**: build atualizado com as mesmas correções de UI e ícone.
+- **Android**: suporte ao módulo Android instalado no Unity; APK arm64 em desenvolvimento.
+
+## v1.9.0-reborn — 20/12/2026
+
+- Primeira release pública: **Windows x64** (Unity 6, Mono, tela cheia, limite 120 fps) e **iOS 16+ arm64** (IL2CPP, IPA sem assinatura).
+- Base: projeto e assets originais do Ninja Slash (doopop, 2013) recuperados do build WebGL; 173 `AnimationClip` convertidos para Legacy; `CharacterController` religados; shaders NGUI e `Custom/Curved*` restaurados; materiais/texturas/fonte/atlas religados.
+- Economia do original restaurada (o port WebGL de referência tinha "todos os ninjas desbloqueados" e `SpendCoin` somando moedas; ambos revertidos).
+- Progresso salvo localmente via `PlayerPrefs` (Windows: `HKCU\Software\appdatalow\software\doopop\ninjaslash`).

@@ -15,15 +15,23 @@ Sem emulador, sem navegador, sem plugin morto: um binário nativo de verdade.
 
 ## Baixar
 
-Última release: **[v1.9.0-reborn](https://github.com/caiquewxz/ninja-slash-reborn/releases/tag/v1.9.0-reborn)**
+Última release: **[v1.9.1-reborn](https://github.com/caiquewxz/ninja-slash-reborn/releases/tag/v1.9.1-reborn)**  ·  [changelog](CHANGELOG.md)
 
 | Plataforma | Arquivo | Como usar |
 |---|---|---|
-| **Windows x64** | [NinjaSlash-Windows-x64.zip](https://github.com/caiquewxz/ninja-slash-reborn/releases/download/v1.9.0-reborn/NinjaSlash-Windows-x64.zip) | extraia e execute `NinjaSlash.exe` |
-| **iOS 16+ arm64** | [NinjaSlash-iOS-unsigned.ipa](https://github.com/caiquewxz/ninja-slash-reborn/releases/download/v1.9.0-reborn/NinjaSlash-iOS-unsigned.ipa) | IPA **sem assinatura**: assine/instale com Sideloadly ou AltStore usando a sua Apple ID |
-| Hashes | [SHA256SUMS.txt](https://github.com/caiquewxz/ninja-slash-reborn/releases/download/v1.9.0-reborn/SHA256SUMS.txt) | SHA-256 dos dois pacotes |
+| **Windows x64** | [NinjaSlash-Windows-x64.zip](https://github.com/caiquewxz/ninja-slash-reborn/releases/latest/download/NinjaSlash-Windows-x64.zip) | extraia e execute `NinjaSlash.exe` |
+| **iOS 16+ arm64** | [NinjaSlash-iOS-unsigned.ipa](https://github.com/caiquewxz/ninja-slash-reborn/releases/latest/download/NinjaSlash-iOS-unsigned.ipa) | IPA **sem assinatura**: assine/instale com Sideloadly ou AltStore usando a sua Apple ID |
+| Hashes | [SHA256SUMS.txt](https://github.com/caiquewxz/ninja-slash-reborn/releases/latest/download/SHA256SUMS.txt) | SHA-256 dos dois pacotes |
 
-**Status:** o build Windows está testado em jogo (tutorial, combate, buffs, combo, save persistente). O iOS compilou e linkou sem erros no runner macOS (arm64, Xcode 26.5) e o IPA está pronto para assinar — ainda **não foi executado em um iPhone físico**.
+### Novidades da v1.9.1
+
+- **Escala da UI adaptativa**: em celulares mais altos que a proporção original (2:3), como os iPhones 19,5:9 em retrato, a interface agora escala pela **largura de projeto (320 unidades)** em vez da altura — os elementos não ficam mais ampliados/cortados nas laterais. No PC nada muda.
+- **Dynamic Island / safe area**: os elementos ancorados no topo (HUD e barra do menu principal) descem automaticamente pela borda superior da safe area em aparelhos com ilha/entalhe.
+- **Ícone original do jogo** (o ninja de cachecol vermelho, extraído do IPA original) no lugar do ícone padrão da Unity — no iOS e no Windows.
+- **Banner “WebGL PORT” removido** da tela de game over/ranking.
+- Android (APK arm64) em desenvolvimento.
+
+**Status:** testado em jogo no Windows x64 (tutorial, combate, buffs, combo, save persistente) e em um iPhone 14 Pro Max real (iOS). Android em desenvolvimento.
 
 ## O jogo
 
