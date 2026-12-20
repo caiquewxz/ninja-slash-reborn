@@ -13,6 +13,18 @@ Sem emulador, sem navegador, sem plugin morto: um binário nativo de verdade.
 
 ![Tela de título](docs/screenshots/title.jpg)
 
+## Baixar
+
+Última release: **[v1.9.0-reborn](https://github.com/caiquewxz/ninja-slash-reborn/releases/tag/v1.9.0-reborn)**
+
+| Plataforma | Arquivo | Como usar |
+|---|---|---|
+| **Windows x64** | [NinjaSlash-Windows-x64.zip](https://github.com/caiquewxz/ninja-slash-reborn/releases/download/v1.9.0-reborn/NinjaSlash-Windows-x64.zip) | extraia e execute `NinjaSlash.exe` |
+| **iOS 16+ arm64** | [NinjaSlash-iOS-unsigned.ipa](https://github.com/caiquewxz/ninja-slash-reborn/releases/download/v1.9.0-reborn/NinjaSlash-iOS-unsigned.ipa) | IPA **sem assinatura**: assine/instale com Sideloadly ou AltStore usando a sua Apple ID |
+| Hashes | [SHA256SUMS.txt](https://github.com/caiquewxz/ninja-slash-reborn/releases/download/v1.9.0-reborn/SHA256SUMS.txt) | SHA-256 dos dois pacotes |
+
+**Status:** o build Windows está testado em jogo (tutorial, combate, buffs, combo, save persistente). O iOS compilou e linkou sem erros no runner macOS (arm64, Xcode 26.5) e o IPA está pronto para assinar — ainda **não foi executado em um iPhone físico**.
+
 ## O jogo
 
 Ninja Slash é um **endless runner de ação** em estilo cartoon. O ninja corre sozinho por uma floresta de bambus e trilha até um templo, enquanto hordas de zumbis avançam pelo caminho. Com **swipes** (no PC, teclado ou mouse) você desvia e corta:
