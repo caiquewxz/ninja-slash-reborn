@@ -15,13 +15,17 @@ Sem emulador, sem navegador, sem plugin morto: um binário nativo de verdade.
 
 ## Baixar
 
-Última release: **[v1.9.1-reborn](https://github.com/caiquewxz/ninja-slash-reborn/releases/tag/v1.9.1-reborn)**  ·  [changelog](CHANGELOG.md)
+Última release: **[v1.9.2-reborn](https://github.com/caiquewxz/ninja-slash-reborn/releases/tag/v1.9.2-reborn)**  ·  [changelog](CHANGELOG.md)
 
 | Plataforma | Arquivo | Como usar |
 |---|---|---|
 | **Windows x64** | [NinjaSlash-Windows-x64.zip](https://github.com/caiquewxz/ninja-slash-reborn/releases/latest/download/NinjaSlash-Windows-x64.zip) | extraia e execute `NinjaSlash.exe` |
 | **iOS 16+ arm64** | [NinjaSlash-iOS-unsigned.ipa](https://github.com/caiquewxz/ninja-slash-reborn/releases/latest/download/NinjaSlash-iOS-unsigned.ipa) | IPA **sem assinatura**: assine/instale com Sideloadly ou AltStore usando a sua Apple ID |
 | Hashes | [SHA256SUMS.txt](https://github.com/caiquewxz/ninja-slash-reborn/releases/latest/download/SHA256SUMS.txt) | SHA-256 dos dois pacotes |
+
+### Novidades da v1.9.2
+
+- **Corrige janelas “presas” na tela em celulares altos**: as animações de entrada/saída (pause, game over, shop, dojo, options, coinstore) deslizavam ±480 unidades — certo para o canvas original (480 de altura), curto no canvas adaptativo (694 nos iPhones 19,5:9). Por isso a janela de pause dava bug ao despausar e a tela de game over ficava por cima ao iniciar outra corrida. Agora o deslocamento acompanha a altura ativa do canvas. No PC nada muda.
 
 ### Novidades da v1.9.1
 

@@ -1,5 +1,11 @@
 # Changelog — Ninja Slash Reborn
 
+## v1.9.2-reborn — 20/12/2026
+
+### Correções
+- **Janelas presas na tela em celulares altos**: as animações de entrada/saída (pause, game over, shop, dojo, options, coinstore) deslizavam ±480 unidades — correto para o canvas original de 480 de altura, mas curto no canvas adaptativo (694 nos iPhones 19,5:9). A janela de pause ficava aparecendo na borda ao despausar e a tela de game over continuava por cima ao começar outra corrida. Agora o deslocamento é proporcional à altura ativa do canvas (UIRoot.tweenHeightScale, aplicado no TweenPosition nas animações grandes). No PC o fator é 1 (nada muda).
+- Novo IPA (iOS arm64) e Windows x64 regenerados com a correção.
+
 ## v1.9.1-reborn — 20/12/2026
 
 ### Interface
