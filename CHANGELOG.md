@@ -1,5 +1,16 @@
 # Changelog — Ninja Slash Reborn
 
+## v1.9.3-reborn — 20/12/2026
+
+### Correções
+- **Tela dos ninjas (ROSTER/DOJO)**: as RenderTexture 512×512 das salas dos ninjas ainda estavam no formato antigo do Unity 4 (ersion 1, sem o depth-stencil moderno). Foram regravadas como RenderTexture v6 com m_DepthStencilFormat: 94 (D24S8). No iOS/Metal isso restaura o teste de profundidade — os meshes param de parecer cortados/atravessados pela câmera.
+- A mesma correção viabilizou o build Android (que recusava as RTs antigas com “below the supported minimum (3)”).
+
+### Android
+- Primeiro **APK**: arm64-v8a (IL2CPP), Android 8+ (mínimo API 24), 40,6 MB, retrato, ícone original, assinado com keystore próprio 
+injaslash.keystore (SHA-256 29e4053a260e8765554fd6fc3bda4b8b10671ef0a294dccc815db8b899788afc).
+- Build local das RTs novas (Unity 6000.7.1f1, GRADLE_USER_HOME=ninja-port/gradle-home, TEMP=ninja-port/tmp-android).
+
 ## v1.9.2-reborn — 20/12/2026
 
 ### Correções

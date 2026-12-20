@@ -15,13 +15,20 @@ Sem emulador, sem navegador, sem plugin morto: um binário nativo de verdade.
 
 ## Baixar
 
-Última release: **[v1.9.2-reborn](https://github.com/caiquewxz/ninja-slash-reborn/releases/tag/v1.9.2-reborn)**  ·  [changelog](CHANGELOG.md)
+Última release: **[v1.9.3-reborn](https://github.com/caiquewxz/ninja-slash-reborn/releases/tag/v1.9.3-reborn)**  ·  [changelog](CHANGELOG.md)
 
 | Plataforma | Arquivo | Como usar |
 |---|---|---|
 | **Windows x64** | [NinjaSlash-Windows-x64.zip](https://github.com/caiquewxz/ninja-slash-reborn/releases/latest/download/NinjaSlash-Windows-x64.zip) | extraia e execute `NinjaSlash.exe` |
 | **iOS 16+ arm64** | [NinjaSlash-iOS-unsigned.ipa](https://github.com/caiquewxz/ninja-slash-reborn/releases/latest/download/NinjaSlash-iOS-unsigned.ipa) | IPA **sem assinatura**: assine/instale com Sideloadly ou AltStore usando a sua Apple ID |
+| **Android 8+ arm64** | [NinjaSlash.apk](https://github.com/caiquewxz/ninja-slash-reborn/releases/latest/download/NinjaSlash.apk) | APK assinado (arm64-v8a). Copie para o celular e instale (fontes desconhecidas) |
 | Hashes | [SHA256SUMS.txt](https://github.com/caiquewxz/ninja-slash-reborn/releases/latest/download/SHA256SUMS.txt) | SHA-256 dos dois pacotes |
+
+### Novidades da v1.9.3
+
+- **Corrige os meshes cortados na tela de seleção de ninjas (ROSTER/DOJO)**: as RenderTextures 512×512 das salas dos ninjas ainda estavam no formato antigo do Unity 4 (ersion 1). Foram regravadas no formato moderno (serializedVersion 6, depth-stencil D24S8 de 24 bits). No iOS/Metal isso restaura o teste de profundidade — os modelos deixam de parecer atravessados/cortados.
+- **Android (APK)**: primeira versão para Android 8+ arm64-v8a (IL2CPP), assinada com keystore próprio. A mesma correção das RenderTextures era o que impedia o build Android de concluir.
+- Builds iOS, Windows e Android regenerados com as RTs novas.
 
 ### Novidades da v1.9.2
 
